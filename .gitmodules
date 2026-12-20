@@ -28,5 +28,5 @@
 	branch = touch-ui
 [submodule "g3"]
 	path = g3
-	url = https://github.com/matixds99/Gothic-3-Android.git
+	url = https://github.com/Lonselol/Gothic-3-Android.git
 	branch = dev
