@@ -148,6 +148,13 @@ jobs:
       - name: Build APK
         run: |
           "$ANDROID_HOME/cmake/3.22.1/bin/cmake" --build build/android --target OpenGothic-apk
+      
+      - name: Upload APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: opengothic-apk
+          path: build/android/OpenGothic-apk/build/outputs/apk/**/*.apk
+          if-no-files-found: error
 
   windows:
     needs: setup
