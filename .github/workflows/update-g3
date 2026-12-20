@@ -1,0 +1,36 @@
+
+name: Update Gothic 3 submodule
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-g3:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: touch-ui
+          submodules: true
+
+      - name: Update Gothic 3 to dev
+        run: git submodule update --remote -- g3
+
+      - name: Commit updated submodule
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add g3
+
+          if git diff --cached --quiet; then
+            echo "Gothic 3 is already up to date."
+          else
+            git commit -m "Update Gothic 3 submodule to dev"
+            git push
+          fi
