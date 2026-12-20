@@ -138,6 +138,11 @@ jobs:
           echo '#pragma once' > game/build.h
           echo "static const char* appBuild = \"${{ needs.setup.outputs.version }}\";" >> game/build.h
 
+      - name: Enable AndroidX
+        run: |
+          mkdir -p ~/.gradle
+          echo "android.useAndroidX=true" >> ~/.gradle/gradle.properties
+      
       - name: Configure
         run: |
           "$ANDROID_HOME/cmake/3.22.1/bin/cmake" -S . -B build/android -G Ninja \
